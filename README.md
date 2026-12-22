@@ -13,7 +13,7 @@ Acil serviste akut diyaliz (renal replasman tedavisi, RRT) gereksinimini değerl
 
 ## Gizlilik
 
-Sunucu yoktur. Görüntüler, okunan metin ve hasta verileri yalnızca kullanılan cihazda işlenir ve sayfa kapanınca silinir. Yazı tanıma (Tesseract) tarayıcıda çalışır; ilk kullanımda okuma dosyaları (yaklaşık 13 MB) indirilir ve cihazda saklanır. GitHub, Pages sitelerini ziyaret edenlerin IP adresini güvenlik amacıyla kaydeder.
+Sunucu yoktur. Görüntüler, okunan metin ve hasta verileri yalnızca kullanılan cihazda işlenir ve sayfa kapanınca silinir. Yazı tanıma (Tesseract) tarayıcıda çalışır; ilk kullanımda okuma dosyaları (sıkıştırılmış olarak yaklaşık 6 MB) indirilir ve cihazda saklanır. GitHub, Pages sitelerini ziyaret edenlerin IP adresini güvenlik amacıyla kaydeder.
 
 Sayfa arama motorlarına kapalıdır (`noindex`), ancak bağlantıyı bilen herkes açabilir.
 

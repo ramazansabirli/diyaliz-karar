@@ -61,7 +61,7 @@ export const scaleFor = (w, h) => Math.min(2, 1800 / w, Math.sqrt(9e6 / (w * h))
 // canvases: karartılmış görüntüler. onProgress(oran, metin).
 // Dönüş: görüntü başına { grid: tablo satırları ("ad | değer | birim"), lines: sayfa metni satırları }.
 export async function readImages(canvases, onProgress, signal) {
-  onProgress?.(0.02, 'Okuma motoru yükleniyor… (ilk kullanımda yaklaşık 13 MB indirilir)');
+  onProgress?.(0.02, 'Okuma motoru yükleniyor… (ilk kullanımda yaklaşık 6 MB indirilir)');
   await start(signal);
   const out = [];
   for (const [i, c] of canvases.entries()) {
