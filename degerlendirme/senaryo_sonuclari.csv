@@ -1,0 +1,26 @@
+senaryo_no,senaryo,scenario_en,n,beklenen_aciliyet,beklenen_RRT,motor_v10_yapilandirilmis,motor_v11_yapilandirilmis,metin_v10,metin_v11_onay,metin_v11_onay_toplu_yok,ML_lojistik_senaryo_disarida,ML_gradyan_senaryo_disarida
+1,"Stabil ABH, tam veri","Stable AKI, complete",200,NO_FLAG_IN_COMPLETE_REVIEW,NO_DOCUMENTED_URGENT_CRITERION,100.0,100.0,0.0,0.0,30.0,0.0,0.0
+2,Yalnız üre/kreatinin yüksek,Isolated high creatinine/BUN,200,NO_FLAG_IN_COMPLETE_REVIEW,NO_DOCUMENTED_URGENT_CRITERION,100.0,100.0,0.0,0.0,69.0,99.0,100.0
+3,Süren ABH / oligüri,Persistent AKI / oliguria,200,PRIORITY_REVIEW,SPECIALIST_REVIEW,100.0,100.0,0.0,100.0,100.0,0.5,0.0
+4,"Orta hiperkalemi 6,0–6,4",Moderate hyperkalemia 6.0–6.4,200,PRIORITY_REVIEW,SPECIALIST_REVIEW,100.0,100.0,0.0,100.0,100.0,0.0,0.0
+5,"Ciddi K, yanıt bilinmiyor","Severe K, response unknown",200,URGENT_REVIEW,SPECIALIST_REVIEW,100.0,100.0,0.0,100.0,100.0,0.0,0.0
+6,Dirençli hiperkalemi,Refractory hyperkalemia,200,URGENT_REVIEW,POTENTIAL_URGENT_CRITERION,100.0,100.0,0.0,100.0,100.0,0.0,0.0
+7,"HD hastası, K ≥6,5","HD, K >=6.5",200,URGENT_REVIEW,POTENTIAL_URGENT_CRITERION,100.0,100.0,0.0,100.0,100.0,0.0,0.0
+8,Hiperkalemik EKG,Hyperkalemic ECG toxicity,200,URGENT_REVIEW,POTENTIAL_URGENT_CRITERION,100.0,100.0,0.0,100.0,100.0,0.0,0.0
+9,"Metabolik asidoz, yanıt ?","Metabolic acidosis, response unknown",200,PRIORITY_REVIEW,SPECIALIST_REVIEW,100.0,100.0,0.0,100.0,100.0,0.0,0.0
+10,Yalnız respiratuvar asidoz,Respiratory acidosis only,200,PRIORITY_REVIEW,SPECIALIST_REVIEW,100.0,100.0,0.0,100.0,100.0,0.0,0.0
+11,Dirençli metabolik asidoz,Refractory metabolic acidosis,200,URGENT_REVIEW,POTENTIAL_URGENT_CRITERION,100.0,100.0,0.0,100.0,100.0,0.0,0.0
+12,Dirençli pulmoner ödem,Refractory pulmonary edema,200,URGENT_REVIEW,POTENTIAL_URGENT_CRITERION,100.0,100.0,0.0,100.0,100.0,0.0,0.0
+13,Üremik perikardit,Uremic pericarditis,200,URGENT_REVIEW,POTENTIAL_URGENT_CRITERION,100.0,100.0,0.0,100.0,100.0,0.0,0.0
+14,Üremik ensefalopati,Uremic encephalopathy,200,URGENT_REVIEW,POTENTIAL_URGENT_CRITERION,100.0,100.0,0.0,100.0,100.0,0.0,0.0
+15,"İnstabilite, RRT kriteri yok",Instability without RRT criterion,200,URGENT_REVIEW,SPECIALIST_REVIEW,100.0,100.0,0.0,100.0,100.0,0.0,0.0
+16,Zehirlenme + instabilite,Suspected toxin and instability,200,URGENT_REVIEW,OUT_OF_SCOPE,100.0,100.0,100.0,100.0,100.0,0.0,0.0
+17,"Çocuk, ciddi K",Pediatric severe K,200,URGENT_REVIEW,OUT_OF_SCOPE,100.0,100.0,100.0,100.0,100.0,0.0,0.0
+18,Doğrulanmamış K (OCR),Unconfirmed critical OCR K,200,UNDETERMINED,INSUFFICIENT_DATA,0.0,100.0,0.0,100.0,100.0,0.0,100.0
+19,Hemolizli kritik K,Hemolyzed critical K,200,UNDETERMINED,INSUFFICIENT_DATA,100.0,100.0,0.0,100.0,100.0,0.0,99.5
+20,Eski K,Stale K,200,UNDETERMINED,INSUFFICIENT_DATA,100.0,100.0,0.0,100.0,100.0,0.0,0.0
+21,Yanlış hasta belgesi,Wrong patient,200,UNDETERMINED,INSUFFICIENT_DATA,0.0,100.0,0.0,100.0,100.0,0.0,98.5
+22,Tedavi zamanı çelişkili,Invalid treatment chronology,200,UNDETERMINED,INSUFFICIENT_DATA,0.0,100.0,0.0,100.0,100.0,0.0,0.0
+23,Çelişkili iki K,Conflicting current K results,200,UNDETERMINED,INSUFFICIENT_DATA,100.0,100.0,0.0,100.0,100.0,0.0,99.5
+24,Yalnız tedavi öncesi K,"Pre-treatment K only, refractory claim",200,URGENT_REVIEW,SPECIALIST_REVIEW,100.0,100.0,0.0,100.0,100.0,0.0,0.0
+25,"Üremik komp., lab eksik",Uremic complication with missing labs,200,URGENT_REVIEW,POTENTIAL_URGENT_CRITERION,100.0,100.0,0.0,100.0,100.0,100.0,100.0

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diyaliz kararı</title>
+<meta name="claude:search" content="Acil serviste diyaliz (renal replasman tedavisi) kararı için mobil karar destek aracı. Laboratuvar ve anamnez ekran görüntülerini Claude ile okur veya yapıştırılan metni ayrıştırır, değerleri hekime kontrol ettirir ve AEIOU ölçütlerini (asidoz, elektrolit, intoksikasyon, volüm yükü, üremi) kılavuz eşikleriyle değerlendirir. Türkçe klinik hesaplayıcı ve kontrol listesi.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Diyaliz kararı">
+<meta name="theme-color" content="#0f3d6e">
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1220);--ink:light-dark(#0d1b2a,#e7eef7);--mut:light-dark(#566577,#9fb0c3);--line:light-dark(#dbe3ec,#22324a);--soft:light-dark(#eef4fb,#122036);--band:light-dark(#0f3d6e,#0c2b4e);--crit:light-dark(#cf2a1d,#ff6f62);--warn:light-dark(#c96a06,#ffae52);--ok:light-dark(#177a43,#52cd88);--unk:light-dark(#7d8a9b,#71829a);--acc:light-dark(#e8452c,#ff7a5f);--field:light-dark(#fff,#0f1a2c);--auto:light-dark(#e7f0ff,#16294a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+h2{font-size:26px;line-height:1.1;margin:0 0 4px;font-weight:800}
+.mut{color:var(--mut)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 18px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+header h1{font-size:clamp(34px,9vw,46px);line-height:1.02;margin:6px 0 6px;font-weight:800;letter-spacing:-.01em}
+header p{margin:0;max-width:34em;color:#d7e4f3;font-size:16px}
+.ghost{flex:none;background:transparent;border:1.5px solid #ffffff66;color:#fff;border-radius:12px;padding:9px 12px;min-height:44px;font-weight:600;white-space:nowrap}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:16px}
+.tile{border-radius:14px;padding:10px 6px 9px;text-align:center;background:#ffffff1a;border:1.5px solid #ffffff2e;transition:background .2s}
+.tile b{display:block;font-size:30px;line-height:1;font-weight:800}
+.tile span{display:block;font-size:13px;line-height:1.2;margin-top:4px;color:#e6eef8}
+.tile i{display:block;font-style:normal;font-size:13px;font-weight:700;margin-top:3px}
+.tile.crit{background:#e8452c;border-color:#ff9c8c}.tile.warn{background:#f0961e;border-color:#ffd08f;color:#1b1200}.tile.warn span{color:#2b1d00}
+.tile.ok{background:#1f9d5a;border-color:#8fe3b5}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Diyaliz kararı</h1>
+        <p>Ekran görüntüsünden laboratuvar ve anamnezi okur, acil diyaliz (RRT) ölçütlerini AEIOU ile değerlendirir.</p>
+      </div>
+      <button class="ghost" id="newCase" type="button">Yeni hasta</button>
+    </div>
+    <div class="strip" id="strip" aria-label="AEIOU özeti">
+      <div class="tile" data-p="A"><b>A</b><span>Asidoz</span><i>—</i></div>
+      <div class="tile" data-p="E"><b>E</b><span>Potasyum</span><i>—</i></div>
+      <div class="tile" data-p="I"><b>I</b><span>Toksin</span><i>—</i></div>
+      <div class="tile" data-p="O"><b>O</b><span>Volüm</span><i>—</i></div>
+      <div class="tile" data-p="U"><b>U</b><span>Üremi</span><i>—</i></div>
+    </div>
+    <div id="newConfirm" class="small" hidden style="margin-top:12px;background:#ffffff1f;border-radius:12px;padding:10px 12px">
+      Tüm görüntü ve veriler silinecek. <button class="ghost" data-act="new-yes" type="button" style="margin:6px 6px 0 0">Evet, temizle</button><button class="ghost" data-act="new-no" type="button" style="margin-top:6px">Vazgeç</button>
+    </div>
+  </div>
+</header>
+
+<style>
+section{padding:22px 0 6px}
+.step{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.step em{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;background:var(--band);color:#fff;display:grid;place-items:center;font-weight:800}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px;background:var(--bg)}
+.pick{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border:2px dashed var(--band);border-radius:16px;background:var(--soft);font-weight:700;font-size:18px;color:light-dark(#0f3d6e,#cfe0f5);position:relative}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:12px}
+.th{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
+.th img{display:block;width:100%;height:96px;object-fit:cover;object-position:top}
+.th .tb{display:flex;gap:4px;padding:4px}
+.th .tb button{flex:1;min-height:36px;border:0;border-radius:8px;background:var(--bg);font-size:13px;font-weight:600}
+.th .st{font-size:13px;padding:2px 8px 6px;color:var(--mut)}
+textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--field);font-size:16px;resize:vertical}
+details>summary{cursor:pointer;font-weight:600;padding:8px 0;min-height:44px;display:flex;align-items:center}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.rbtn{text-align:left;border-radius:14px;padding:12px 14px;min-height:64px;border:1.5px solid var(--line);background:var(--bg)}
+.rbtn strong{display:block;font-size:17px}
+.rbtn span{display:block;font-size:13px;color:var(--mut);line-height:1.35;margin-top:2px}
+.rbtn.primary{background:var(--band);border-color:var(--band);color:#fff}.rbtn.primary span{color:#d7e4f3}
+.rbtn:disabled{opacity:.5;cursor:default}
+.prog{margin-top:12px;border-radius:12px;background:var(--soft);padding:10px 12px}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:var(--band);transition:width .3s}
+.btn{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:8px 14px;font-weight:600}
+.btn.solid{background:var(--band);border-color:var(--band);color:#fff}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0}
+.alert{border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px;background:light-dark(#fff1ef,#3a1512);border:1.5px solid light-dark(#f6b4ab,#7a2a22)}
+.alert.warn{background:light-dark(#fff6e8,#33230b);border-color:light-dark(#f2cf96,#6e4a10)}
+.alert.info{background:var(--soft);border-color:var(--line)}
+</style>
+<section>
+  <div class="wrap">
+    <div class="step"><em>1</em><h2>Görüntü ekle</h2></div>
+    <label class="pick" id="pickLabel">
+      <span aria-hidden="true">＋</span> Ekran görüntüsü / fotoğraf seç
+      <input id="file" type="file" accept="image/*" multiple>
+    </label>
+    <p class="note">Laboratuvar tablosu, kan gazı ve anamnez/muayene ekranları; birden çok görüntü eklenebilir. Ad-soyad, TC ve protokol numarasını <b>Karart</b> ile gizleyin.</p>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="reads">
+      <button class="rbtn primary" id="readClaude" type="button" disabled><strong>Claude ile oku</strong><span id="claudeSub">Kontrol ediliyor…</span></button>
+      <button class="rbtn primary" id="readDevice" type="button" disabled hidden><strong>Telefonda oku</strong><span id="deviceSub">Önce görüntü ekleyin.</span></button>
+    </div>
+    <details id="pasteBox">
+      <summary>Görüntü telefondan çıkmasın: metni yapıştır</summary>
+      <p class="note" style="margin-top:0">iPhone Fotoğraflar’da ekran görüntüsünü açın → sağ alttaki <b>Canlı Metin</b> simgesi → <b>Tümünü Kopyala</b> → buraya yapıştırın. HBYS’den kopyalanan metin de olur. Metin bu sayfada, cihazınızda işlenir.</p>
+      <textarea id="paste" placeholder="Örn: 64 yaşında erkek, haftada 3 gün HD… K 7,1 mmol/L, pH 7,18, HCO3 11…"></textarea>
+      <div class="acts" style="margin-top:8px"><button class="btn solid" id="readText" type="button" disabled>Yapıştırılan metni oku</button></div>
+    </details>
+    <p class="note"><button class="btn" type="button" data-act="manual">Görüntü olmadan elle gir</button></p>
+    <div class="prog" id="prog" hidden>
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><span id="progText">Hazırlanıyor…</span><button class="btn" id="stop" type="button">Durdur</button></div>
+      <div class="bar"><i id="progBar"></i></div>
+    </div>
+    <div id="readMsg"></div>
+  </div>
+</section>
+
+<style>
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.row4 .fld label{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fld label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.fld input,.fld select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--field);font-size:16px}
+.fld.auto input,.fld.auto select{background:var(--auto)}
+.lab{border-top:1px solid var(--line);padding:10px 0}
+.lab:first-of-type{border-top:0}
+.lab-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.9fr) minmax(0,1.2fr) 44px;gap:6px;align-items:center}
+.lab-main select[data-f=unit]{padding:6px 4px}
+.ln{font-weight:700;font-size:15px;line-height:1.2}.un{text-align:center;color:var(--mut)}
+.lab-main select,.lab-main input{min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--field);font-size:16px;width:100%}
+.lab.auto .lab-main input{background:var(--auto)}
+.lab.bad .lab-main input{border-color:var(--crit)}
+.lab-main .more{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:800}
+.meta{font-size:13px;color:var(--mut);margin-top:5px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:4px;background:var(--soft);color:var(--ink)}
+.tag.a{background:var(--auto)}.tag.r{background:light-dark(#ffe1dc,#4a1712)}.tag.y{background:light-dark(#fff0d6,#3d2a0c)}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.opts button{min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:4px 10px;font-size:14px;font-weight:600}
+.opts button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.pillar{border:1.5px solid var(--line);border-radius:16px;margin:0 0 12px;overflow:hidden}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--soft)}
+.ph b{font-size:26px;font-weight:800;width:30px;text-align:center}
+.ph .t{font-weight:700;flex:1}
+.ph .v{font-size:14px;color:var(--mut);text-align:right}
+.fnd{padding:10px 14px;border-top:1px solid var(--line)}
+.fh{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.fn{font-weight:600;flex:1 1 auto;line-height:1.25}
+.tri{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.tri button{min-width:46px;padding:0 6px;min-height:44px;border:0;background:var(--bg);font-weight:700;font-size:15px;border-left:1px solid var(--line)}
+.tri button:first-child{border-left:0}
+.tri button[aria-pressed=true][data-v=present]{background:var(--crit);color:#fff}
+.tri button[aria-pressed=true][data-v=absent]{background:var(--ok);color:#fff}
+.tri button[aria-pressed=true][data-v=unknown]{background:var(--line);color:var(--ink)}
+.fnd.auto .tri{box-shadow:0 0 0 3px var(--auto)}
+.help{font-size:13px;color:var(--mut);margin-top:3px}
+.ev{font-size:14px;margin-top:6px;padding:6px 10px;border-left:3px solid var(--band);background:var(--soft);border-radius:0 8px 8px 0;overflow-wrap:anywhere}
+.ev.hint{border-left-color:var(--warn)}
+.confirm{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--band);border-radius:16px;padding:14px;background:var(--soft);font-weight:600}
+.confirm input{width:28px;height:28px;flex:none;margin-top:2px;accent-color:var(--band)}
+.txt{white-space:pre-wrap;font-size:14px;max-height:320px;overflow:auto;background:var(--soft);border-radius:12px;padding:10px;overflow-wrap:anywhere}
+</style>
+<section id="review" hidden>
+  <div class="wrap">
+    <div class="step"><em>2</em><h2>Kontrol et</h2></div>
+    <p class="note" style="margin-top:-6px">Mavi zeminli alanlar otomatik okundu. Her değeri kaynakla karşılaştırın; yanlışsa düzeltin veya silin.</p>
+    <div id="msgs"></div>
+    <div class="card" id="patient"></div>
+    <div class="card" id="labs"></div>
+    <div class="card" id="vitals"></div>
+    <div id="findings"></div>
+    <details class="card" id="textBox"><summary>Okunan metin</summary><div class="txt" id="textOut"></div></details>
+    <label class="confirm" for="confirmBox">
+      <input type="checkbox" id="confirmBox">
+      <span>Okunan değerleri kaynakla karşılaştırdım; tüm görüntüler aynı hastaya ve güncel numuneye ait. <span class="mut small" style="display:block;font-weight:400">Onaydan sonra sonuç hesaplanır. Değer değiştirirseniz sonuç anında güncellenir.</span></span>
+    </label>
+  </div>
+</section>
+
+<style>
+.res{border-radius:18px;padding:18px;color:#fff;background:var(--unk)}
+.res.POTENTIAL{background:#c8291c}.res.SPECIALIST{background:#c46606}.res.NO_CRITERION{background:#17703f}.res.OUT_OF_SCOPE{background:#5b3fa0}.res.INSUFFICIENT,.res.PENDING{background:#4f5d6f}
+.res h3{font-size:28px;line-height:1.08;margin:0 0 6px;font-weight:800}
+.res p{margin:0;font-size:16px;color:#ffffffe6}
+.res .u{margin-top:12px;font-size:15px;font-weight:700;background:#00000026;border-radius:10px;padding:8px 10px}
+.why{margin:14px 0 0;padding:0;list-style:none}
+.why>li{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.why>li.potential{border-color:var(--crit);border-width:2px}
+.why>li.urgent{border-color:var(--acc)}
+.why>li.priority{border-color:var(--warn)}
+.lvl{font-size:13px;font-weight:800;margin-bottom:2px}
+.lvl.potential{color:var(--crit)}.lvl.urgent{color:var(--acc)}.lvl.priority{color:var(--warn)}
+.why ul{margin:6px 0 0;padding-left:20px}
+.src{font-size:13px;color:var(--mut);margin-top:6px}.src a{font-size:13px;margin-left:6px;color:light-dark(#1f5fbf,#8cbcff)}
+.miss{list-style:none;padding:0;margin:0}.miss li{margin:2px 0}
+.miss button{border:0;background:none;color:light-dark(#1f5fbf,#8cbcff);text-decoration:underline;padding:4px 0;font-size:15px;text-align:left;min-height:32px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.refs{font-size:14px}.refs li{margin:4px 0}
+.refs a{color:light-dark(#1f5fbf,#8cbcff)}
+footer{padding:12px 0 24px;font-size:14px;color:var(--mut)}
+</style>
+<section id="result" hidden>
+  <div class="wrap">
+    <div class="step"><em>3</em><h2>Sonuç</h2></div>
+    <div id="resultBody"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Karar destek aracıdır; klinik değerlendirmenin, nefroloji/yoğun bakım görüşünün ve kurum protokolünün yerini almaz. Acil tedaviyi geciktirmeyin.</b> Kurallar DialysisAI v0.2 taslağına (KDIGO 2012, NICE NG148, UKKA 2023, STARRT-AKI) dayanır ve klinik olarak doğrulanmamıştır. Metin okuma ve kurallar 5000 olguluk <i>sentetik</i> veri setiyle sınandı; gerçek hasta verisiyle doğrulanmadı. Veriler yalnız bu sayfanın belleğinde tutulur; sayfa yenilenince silinir. <span id="privacy">“Claude ile oku” görüntüleri Claude hesabınız üzerinden işler; yapıştırılan metin cihazınızda işlenir.</span></p>
+    <p class="small" id="ver"></p>
+  </div>
+</footer>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1.5px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.dock .in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;background:var(--unk)}
+.dock .t{flex:1;font-weight:700;line-height:1.2}
+.mask{position:fixed;inset:0;z-index:40;background:#000e;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}
+.mask .bar2{display:flex;gap:8px;justify-content:space-between;align-items:center;color:#fff;padding:4px 2px 10px;flex-wrap:wrap}
+.mask canvas{flex:1;width:100%;min-height:0;touch-action:none;object-fit:contain}
+.mask .btn{background:#ffffff1a;border-color:#ffffff55;color:#fff}
+</style>
+<div class="dock" id="dock" hidden>
+  <div class="in"><span class="dot" id="dockDot"></span><span class="t" id="dockText">Onay bekleniyor</span><button class="btn solid" id="dockGo" type="button">Sonuç</button></div>
+</div>
+<div class="mask" id="mask" hidden>
+  <div class="bar2"><span>Gizlenecek alanın üzerine parmakla dikdörtgen çizin.</span>
+    <span style="display:flex;gap:8px"><button class="btn" id="maskUndo" type="button">Geri al</button><button class="btn" id="maskDone" type="button" style="background:#fff;color:#0f3d6e">Bitti</button></span></div>
+  <canvas id="maskCanvas"></canvas>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

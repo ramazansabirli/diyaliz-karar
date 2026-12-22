@@ -1,0 +1,25 @@
+alan,v1.0_dogru_%,v1.1_dogru_%,isaretli_olgu,v1.0_yakalanan,v1.1_yakalanan
+K,100.0,100.0,,,
+pH,100.0,100.0,,,
+HCO₃,100.0,100.0,,,
+Kreatinin,100.0,100.0,,,
+BUN,100.0,100.0,,,
+PaCO₂,100.0,100.0,,,
+Laktat,100.0,100.0,,,
+Na,100.0,100.0,,,
+K: doğrulanmamış işareti,96.0,100.0,200.0,0.0,200.0
+K: hemoliz işareti,100.0,100.0,200.0,200.0,200.0
+K: eski/güncel değil işareti,96.0,100.0,200.0,0.0,200.0
+Başka hastaya ait belge işareti,96.0,100.0,200.0,0.0,200.0
+K: tedavi öncesi işareti,96.0,100.0,200.0,0.0,200.0
+Veri sorunu: kimlik uyuşmazlığı,96.0,100.0,200.0,0.0,200.0
+Veri sorunu: zaman çelişkisi,96.0,100.0,200.0,0.0,200.0
+Yaş,100.0,100.0,,,
+Klinik grup,50.9,100.0,,,
+Sistolik TA,0.0,100.0,,,
+Nabız,100.0,100.0,,,
+Solunum sayısı,100.0,100.0,,,
+SpO₂,100.0,100.0,,,
+İdrar miktarı,0.0,100.0,,,
+İdrar süresi,100.0,100.0,,,
+Vücut ağırlığı,100.0,100.0,,,

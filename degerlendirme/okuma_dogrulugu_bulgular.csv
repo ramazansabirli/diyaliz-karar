@@ -1,0 +1,14 @@
+bulgu,var_olgu,v1.0_yakalanan_%,v1.1_yakalanan_%,v1.0_yanlis_var,v1.1_yanlis_var
+hyperkalemic_ecg_toxicity,200,100.0,100.0,4800,0
+life_threatening_hyperkalemia,200,100.0,100.0,0,0
+metabolic_acidosis,400,100.0,100.0,4600,0
+pulmonary_edema,200,100.0,100.0,0,0
+uremic_pericarditis,400,100.0,100.0,0,0
+uremic_encephalopathy,200,100.0,100.0,0,0
+instability,400,100.0,100.0,4600,0
+toxin_suspicion,200,100.0,100.0,4800,0
+oliguria_anuria,200,100.0,100.0,4600,0
+persistent_worsening_AKI,200,0.0,100.0,417,0
+refractory_hyperkalemia,200,0.0,100.0,0,0
+refractory_acidosis,200,0.0,100.0,0,0
+refractory_volume,200,0.0,100.0,0,0
