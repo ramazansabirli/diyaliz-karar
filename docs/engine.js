@@ -2,20 +2,41 @@
 // Kaynak: DialysisAI v0.2 kural taslağı (rules.json, SPEC.md §4–5, evaluate.ts, run_validation.py).
 // Bu dosya karar verir; hiçbir dil modeli eşik koymaz veya sonucu değiştirmez.
 
-export const VERSION = '1.1 · 22.12.2026 · kurallar DialysisAI v0.2 taslağı';
+export const VERSION = '1.2 · 24.12.2026 · kurallar güncel kılavuzlarla güncellendi (UKKA 2026, SRLF-GFRUP 2025, Meersch-Dini 2026, CSCCM 2026)';
 
 export const SOURCES = {
   S1: { short: 'KDIGO 2012', name: 'KDIGO ABH 2012 · 5.1.1–5.1.2', url: 'https://kdigo.org/guidelines/acute-kidney-injury/' },
   S2: { short: 'NICE NG148', name: 'NICE NG148 · 1.5.8–1.5.11', url: 'https://www.nice.org.uk/guidance/ng148/chapter/Recommendations' },
   S3: {
-    short: 'UKKA 2023',
-    name: 'UK Kidney Association hiperkalemi 2023 · 14, 18, 19',
-    url: 'https://guidelines.ukkidney.org/hyperkalaemia/6-summary-of-clinical-practice-guideline-for-hyperkalaemia/6-2-section-ii-hospital/',
+    short: 'UKKA 2026',
+    name: 'UK Kidney Association hiperkalemi kılavuzu, Temmuz 2026 güncellemesi · 16.3, 17.1.2, 18.1, 19.1, 19.6',
+    url: 'https://www.ukkidney.org/sites/default/files/documents/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20UPDATED%20JULY%202026_0.pdf',
   },
   S4: { short: 'STARRT-AKI', name: 'STARRT-AKI · NEJM 2020 (standart kol ölçütleri)', url: 'https://doi.org/10.1056/NEJMoa2000741' },
   S5: { short: 'KDIGO KBH 2024', name: 'KDIGO KBH 2024', url: 'https://kdigo.org/guidelines/ckd-evaluation-and-management/' },
   S6: { short: 'EXTRIP', name: 'EXTRIP önerileri', url: 'https://www.extrip-workgroup.org/recommendations' },
   S7: { short: 'AKIKI 2', name: 'AKIKI 2 · Lancet 2021', url: 'https://doi.org/10.1016/S0140-6736(21)00350-0' },
+  S8: {
+    short: 'Meersch-Dini 2026',
+    name: 'Almanya-Avusturya çok disiplinli yoğun bakım RRT kılavuzu · Crit Care 2026;30:46 · öneri 1.1–1.5, Tablo 3',
+    url: 'https://doi.org/10.1186/s13054-025-05817-6',
+  },
+  S9: {
+    short: 'SRLF-GFRUP 2025',
+    name: 'Fransız yoğun bakım RRT uzlaşı kılavuzu (SRLF-GFRUP) · Ann Intensive Care 2025 · öneri 1.1A–1.1F, 1.2',
+    url: 'https://doi.org/10.1186/s13613-025-01517-0',
+  },
+  S10: {
+    short: 'CSCCM 2026',
+    name: 'Çin Yoğun Bakım Derneği ABH’de RRT kılavuzu · J Intensive Med 2026 · soru 1, öneri 1–2',
+    url: 'https://doi.org/10.1016/j.jointm.2026.08.001',
+  },
+  S11: { short: 'BICARICU-2', name: 'BICARICU-2 · JAMA 2025 (ağır metabolik asidemi + ABH’de IV bikarbonat)', url: 'https://doi.org/10.1001/jama.2025.20231' },
+  S12: {
+    short: 'KDIGO taslak',
+    name: 'KDIGO ABH/ABD kılavuzu kamuya açık inceleme taslağı, Mart 2026 (kesinleşmedi) · öneri 3.1.3, 5.1.1',
+    url: 'https://kdigo.org/guidelines/acute-kidney-injury/',
+  },
 };
 
 // key: [Türkçe ad, kısa ad, izinli birimler, varsayılan birim, makul aralık (varsayılan birimde)]
@@ -117,13 +138,14 @@ export const PILLARS = {
 };
 
 const RULES = {
-  K1: { tr: 'Hiperkalemi', src: ['S1', 'S2', 'S3'] },
+  K1: { tr: 'Hiperkalemi', src: ['S3', 'S8', 'S9', 'S1', 'S2'] },
   K_MODERATE: { tr: 'Orta düzey hiperkalemi (6,0–6,4)', src: ['S3', 'S4'] },
-  A1: { tr: 'Asidoz', src: ['S1', 'S2', 'S4'] },
-  O1: { tr: 'Volüm yükü', src: ['S1', 'S2', 'S4'] },
-  U1: { tr: 'Üremik komplikasyon', src: ['S1', 'S2'] },
-  P1: { tr: 'Böbrek bulgusu', src: ['S1', 'S4', 'S5'] },
-  I1: { tr: 'Zehirlenme şüphesi', src: ['S6'] },
+  A1: { tr: 'Asidoz', src: ['S8', 'S9', 'S1', 'S2', 'S4'] },
+  O1: { tr: 'Volüm yükü', src: ['S8', 'S9', 'S1', 'S2', 'S4'] },
+  U1: { tr: 'Üremik komplikasyon', src: ['S8', 'S9', 'S10', 'S1', 'S2'] },
+  B1: { tr: 'Belirgin azotemi', src: ['S9', 'S10', 'S7', 'S8', 'S2'] },
+  P1: { tr: 'Böbrek bulgusu', src: ['S1', 'S4', 'S5', 'S9'] },
+  I1: { tr: 'Zehirlenme şüphesi', src: ['S6', 'S9'] },
   G1: { tr: 'İnstabilite', src: ['S1', 'S2', 'S3'] },
   Q1: { tr: 'Şüpheli bulgu — doğrulanmalı', src: ['S1', 'S2'] },
 };
@@ -312,7 +334,7 @@ export function evaluate(c) {
     warnings.push({ code: 'REFRACTORY_PRE', text: 'Dirençli hiperkalemi işaretli ama elde yalnız tedavi öncesi K var. Direnci göstermek için tedavi sonrası K gerekli.' });
   if (severe || ecg || lifeK)
     add('urgent', 'K1', 'Ciddi / tehlikeli hiperkalemi: acil medikal tedavi ve monitörizasyon', [
-      severe && kTxt + ' (≥6,5: ciddi hiperkalemi; 12 derivasyonlu EKG ve sürekli monitör)',
+      severe && kTxt + ' (≥6,5: ciddi hiperkalemi; 12 derivasyonlu EKG ve sürekli monitör; nefroloji veya yoğun bakıma acil danışım, UKKA 19.1)',
       ecg && 'Hiperkalemiye bağlı EKG değişikliği',
       lifeK && 'Hekim: hayatı tehdit eden hiperkalemi',
     ]);
@@ -323,6 +345,18 @@ export function evaluate(c) {
       refKok && `Medikal tedaviye dirençli hiperkalemi${kTxt ? ' (' + kTxt + ')' : ''}`,
     ]);
   if (moderate) add('priority', 'K_MODERATE', 'Orta düzey hiperkalemi: tedavi ve yakın K takibi', [kTxt]);
+  if (K >= 6.0)
+    info.push({
+      title: 'Tedavi sonrası K',
+      text: 'K’yı tedaviden sonra 1, 2, 4, 6 ve 24. saatlerde ölçün (UKKA 17.1.2). İnsülin-glukozdan 2 saat sonra K hâlâ ≥6,0 ise ek infüzyon ve uzman görüşü gerekir (UKKA 16.3). Tedaviye dirençli K >6,0 mutlak RRT endikasyonu sayılır (Meersch-Dini 2026, Tablo 3); RRT zamanlaması ve yöntemi nefroloji veya yoğun bakım uzmanınca acilen belirlenir (UKKA 19.6).',
+      src: ['S3', 'S8'],
+    });
+  if (severe && !hd)
+    info.push({
+      title: 'K ≥6,5 ve RRT kararı',
+      text: 'Uygun medikal tedaviye rağmen K >6,5 sürüyorsa acil RRT önerilir. Anüri, hızlı K artışı riski (yaygın travmaya bağlı rabdomiyoliz, ağır tümör lizisi, yaygın doku iskemisi, sıcak çarpması, malign hipertermi, hızla açılamayan idrar yolu tıkanıklığı) veya EKG değişikliği varlığında RRT daha erken düşünülmelidir (SRLF-GFRUP 2025, öneri 1.1A ve Tablo 3).',
+      src: ['S9'],
+    });
   if (ecg && !lifeK && !refKok && !(severe && hd))
     info.push({
       title: 'EKG değişikliği',
@@ -355,6 +389,12 @@ export function evaluate(c) {
       text: `pH ${fmt(ph)} ama HCO₃ ${fmt(hco3, 1)}: asidemi ağırlıklı respiratuvar olabilir. Respiratuvar asidoz tek başına diyaliz kriteri sayılmaz.`,
       src: ['S1'],
     });
+  if (acidLab || metabolic)
+    info.push({
+      title: 'Asidozda RRT ve bikarbonat',
+      text: 'Metabolik asidoz tek başına RRT başlatma ölçütü olarak kullanılmamalıdır (SRLF-GFRUP 2025, öneri 1.1B). pH ≤7,20 ve KDIGO evre 2–3 ABH’de IV sodyum bikarbonat 90. gün mortalitesini değiştirmedi; ikincil sonuç olarak RRT kullanımı daha azdı (%35 ve %50; BICARICU-2). KDIGO taslağı (Mart 2026, kesinleşmedi) pH <7,20 ağır metabolik asidozda başka acil RRT endikasyonu yoksa RRT yerine IV bikarbonat öneriyor (öneri 3.1.3). Tedaviye dirençli ve ABH’ye bağlı pH <7,2 mutlak RRT endikasyonudur (Meersch-Dini 2026, Tablo 3).',
+      src: ['S9', 'S11', 'S12', 'S8'],
+    });
 
   // Volüm
   const edema = P('pulmonary_edema'),
@@ -375,8 +415,8 @@ export function evaluate(c) {
     if (pf <= 200 && edema)
       info.push({
         title: 'PaO₂/FiO₂',
-        text: `PaO₂/FiO₂ ${Math.round(pf)} (≤200) + volüm yükü: STARRT-AKI standart kolunda RRT başlatma ölçütüydü (araştırma ölçütü, evrensel endikasyon değil).`,
-        src: ['S4'],
+        text: `PaO₂/FiO₂ ${Math.round(pf)} (≤200) + volüm yükü: STARRT-AKI standart kolunda RRT başlatma ölçütüydü. ABH’de pulmoner ödemin yol açtığı orta–ağır hipoksemi (SpO₂ ≤%95 ve 5 L/dk O₂ ya da PaO₂/FiO₂ <200) uygun tedaviye rağmen sürüyorsa RRT önerilir (SRLF-GFRUP 2025, öneri 1.1C). Eşikler araştırma ölçütüdür; hastaya göre yorumlanmalıdır.`,
+        src: ['S4', 'S9'],
       });
   }
   if (hd && edema && !refVol && !lifeVol)
@@ -417,17 +457,46 @@ export function evaluate(c) {
   ];
   const pending = active.filter(([k, on]) => on && F[k] !== 'present' && F[k] !== 'absent').map(([k]) => ({ key: k, text: FINDINGS[k].tr }));
 
-  // Bilgi notları (sınıflamayı değiştirmez)
+  // Belirgin azotemi: ABH grubunda uzman değerlendirmesi (öncelikli); tek başına acil ölçüt değil.
   const bun = v.BUN?.value;
-  if (bun > 112)
+  const akiGroup = c.group === 'AKI' || c.group === 'AKI_on_CKD';
+  const bunTxt = bun != null ? `BUN ${fmt(bun, 0)} mg/dL${v.BUN.derived ? ' (üreden hesaplandı: üre/2,14)' : ''}` : null;
+  if (bun > 112 && akiGroup)
+    add('priority', 'B1', 'Belirgin azotemi: RRT zamanlaması için nefroloji değerlendirmesi', [
+      bunTxt + ' (>112 mg/dL, yani üre >40 mmol/L)',
+      'Böbrek düzelme bulgusu yoksa RRT düşünülmeli, daha fazla ertelenmemeli (SRLF-GFRUP 2025 öneri 1.1D; CSCCM 2026 öneri 2; AKIKI 2’de bu eşikten sonra daha fazla erteleme yarar sağlamadı ve olası zararla ilişkiliydi)',
+      'Tek başına acil endikasyon değildir; karar hastanın bütün durumuna göre verilir (NICE 1.5.9; Meersch-Dini 2026 öneri 1.5)',
+    ]);
+  else if (bun > 112)
     info.push({
       title: 'Yüksek BUN',
-      text: `BUN ${fmt(bun, 0)} mg/dL${v.BUN.derived ? ' (üre/2,14)' : ''}. Tek başına diyaliz ölçütü değildir (KDIGO 5.1.2, NICE 1.5.9). AKIKI 2’de KDIGO evre 3 ABH’de BUN >112 mg/dL veya >72 sa oligüri sonrası RRT’yi daha da ertelemek yarar sağlamadı ve olası zararla ilişkiliydi.`,
-      src: ['S1', 'S2', 'S7'],
+      text:
+        `${bunTxt}. Tek başına diyaliz ölçütü değildir (KDIGO 5.1.2, NICE 1.5.9).` +
+        (unknownScope
+          ? ' Klinik grup ABH ise BUN >112 mg/dL (üre >40 mmol/L) böbrek düzelmesi yoksa RRT’nin düşünülmesi gereken bir eşiktir (SRLF-GFRUP 2025 öneri 1.1D; CSCCM 2026 öneri 2). Grubu seçin.'
+          : ''),
+      src: unknownScope ? ['S1', 'S2', 'S9', 'S10'] : ['S1', 'S2'],
     });
+  // Bilgi notları (sınıflamayı değiştirmez)
   const stage = akiStage(c, v.creatinine?.value);
   if (stage.stage)
-    info.push({ title: 'KDIGO ABH evresi ' + stage.stage, text: 'Dayanak: ' + stage.basis.join('; ') + '. Evre tek başına diyaliz ölçütü değildir.', src: ['S1'] });
+    info.push({
+      title: 'KDIGO ABH evresi ' + stage.stage,
+      text:
+        'Dayanak: ' +
+        stage.basis.join('; ') +
+        '. Evre tek başına diyaliz ölçütü değildir.' +
+        (stage.stage === 3
+          ? ' Acil ölçüt yoksa evre 3 ABH’de RRT ilk 72 saatte başlatılmamalı; 72 saatte düzelme yoksa veya anüri sürüyorsa RRT düşünülmeli (SRLF-GFRUP 2025, öneri 1.2). KDIGO taslağı da erken (önleyici) başlatma yerine ertelenmiş başlatmayı öneriyor (öneri 5.1.1, kesinleşmedi).'
+          : ''),
+      src: stage.stage === 3 ? ['S1', 'S9', 'S12'] : ['S1'],
+    });
+  if (P('persistent_worsening_AKI'))
+    info.push({
+      title: 'Süren ABH',
+      text: 'Acil ölçüt olmasa da böbrek işlevi 72 saatte düzelmiyorsa veya anüri sürüyorsa RRT düşünülmeli (SRLF-GFRUP 2025, öneri 1.2). AKIKI 2’de KDIGO evre 3 ABH’de 72 saati aşan oligüri veya BUN >112 mg/dL sonrasında RRT’yi daha da ertelemek yarar sağlamadı ve olası zararla ilişkiliydi.',
+      src: ['S9', 'S7'],
+    });
   if (P('missed_session') && hd)
     info.push({ title: 'Kaçırılan seans', text: 'Seans kaçıran HD hastasında K, volüm ve asidoz hızla kötüleşebilir; diyaliz ünitesiyle erken iletişim.', src: ['S3'] });
 
@@ -448,7 +517,7 @@ export function evaluate(c) {
 
   // AEIOU özet şeridi
   const lv = (rule) => {
-    const fs = flags.filter((f) => f.rule === rule || (rule === 'K1' && f.rule === 'K_MODERATE'));
+    const fs = flags.filter((f) => f.rule === rule || (rule === 'K1' && f.rule === 'K_MODERATE') || (rule === 'U1' && f.rule === 'B1'));
     if (fs.some((f) => f.level === 'potential')) return 'crit';
     if (fs.length) return 'warn';
     return null;

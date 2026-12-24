@@ -772,7 +772,7 @@ ${keys}
       <details class="card" style="margin-top:14px"><summary>Kaynaklar ve kurallar</summary><ul class="refs">${Object.entries(SOURCES)
         .map(([k, s]) => `<li>${k}: <a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`)
         .join('')}</ul>
-        <p class="small mut">Acil kriter: hayatı tehdit eden veya medikal tedaviye dirençli hiperkalemi (K ≥6,0 + direnç, ya da hekim kararı), idame HD + K ≥6,5; hayatı tehdit eden/dirençli metabolik asidoz; hayatı tehdit eden/diüretiğe dirençli volüm yükü; üremik perikardit veya ensefalopati. pH ≤7,20 / HCO₃ ≤12, K 6,0–6,4, oligüri, süren ABH ve ileri KBH uzman değerlendirmesi sinyalidir. Yüksek üre/kreatinin tek başına kriter değildir.</p></details>`;
+        <p class="small mut">Acil kriter: hayatı tehdit eden veya medikal tedaviye dirençli hiperkalemi (K ≥6,0 + direnç, ya da hekim kararı), idame HD + K ≥6,5; hayatı tehdit eden/dirençli metabolik asidoz; hayatı tehdit eden/diüretiğe dirençli volüm yükü; üremik perikardit veya ensefalopati. pH ≤7,20 / HCO₃ ≤12, K 6,0–6,4, oligüri, süren ABH, ileri KBH ve ABH’de BUN >112 mg/dL (üre >40 mmol/L) uzman değerlendirmesi sinyalidir. Yüksek üre/kreatinin tek başına acil kriter değildir.</p></details>`;
   }
   function renderDock() {
     if (!R) return;
@@ -800,7 +800,7 @@ ${keys}
       R.critical.length && 'Kritik uyarı: ' + R.critical.join(' '),
       R.missing.length && 'Eksik: ' + R.missing.map((m) => m.text).join(', '),
       S.issues.some((i) => !i.dismissed) && 'Veri sorunu: ' + S.issues.filter((i) => !i.dismissed).map((i) => i.text).join(' '),
-      'Not: Karar destek çıktısıdır; klinik değerlendirmenin yerini almaz. Kurallar: KDIGO 2012, NICE NG148, UKKA 2023, STARRT-AKI.',
+      'Not: Karar destek çıktısıdır; klinik değerlendirmenin yerini almaz. Kurallar: KDIGO 2012, NICE NG148, UKKA 2026, SRLF-GFRUP 2025, Meersch-Dini 2026, CSCCM 2026, STARRT-AKI, AKIKI 2.',
     ];
     return lines.filter(Boolean).join('\n');
   }

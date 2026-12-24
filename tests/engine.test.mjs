@@ -43,10 +43,12 @@ test('T06 yalnız respiratuvar asidoz pH 7,18 → öncelikli + uzman, not', () =
   assert.deepEqual(axes(r), ['PRIORITY', 'SPECIALIST']);
   assert.ok(r.info.some((i) => i.title === 'Respiratuvar komponent'));
 });
-test('T07 kreatinin 9, BUN 130, diğerleri bilinmiyor → veri yetersiz; BUN tek başına kriter değil', () => {
+test('T07 ABH; kreatinin 9, BUN 130, diğerleri bilinmiyor → v1.2: uzman değerlendirmesi (B1); BUN tek başına acil kriter değil', () => {
   const r = evaluate(mk({ base: false, labs: [lab('creatinine', 9, 'mg/dL'), lab('BUN', 130, 'mg/dL')] }));
-  assert.deepEqual(axes(r), ['UNDETERMINED', 'INSUFFICIENT']);
-  assert.ok(r.info.some((i) => i.title === 'Yüksek BUN'));
+  // v1.1 beklentisi UNDETERMINED / INSUFFICIENT idi; SRLF-GFRUP 2025 1.1D ve CSCCM 2026 öneri 2 ile öncelikli uzman değerlendirmesi oldu.
+  assert.deepEqual(axes(r), ['PRIORITY', 'SPECIALIST']);
+  assert.ok(r.flags.some((f) => f.rule === 'B1' && f.level === 'priority'));
+  assert.ok(!r.flags.some((f) => f.level === 'potential'));
 });
 test('T08 dirençli pulmoner ödem → olası acil kriter', () => {
   const r = evaluate(mk({ F: { pulmonary_edema: 'present', refractory_volume: 'present' } }));

@@ -19,15 +19,17 @@ Sayfa arama motorlarına kapalıdır (`noindex`), ancak bağlantıyı bilen herk
 
 ## Nasıl karar veriyor
 
-- Kurallar DialysisAI v0.2 taslağına dayanır (KDIGO 2012, NICE NG148, UKKA 2023 hiperkalemi kılavuzu, STARRT-AKI, AKIKI 2, EXTRIP). Her uyarının yanında kaynağı gösterilir.
+- Kurallar DialysisAI v0.2 taslağından türetildi ve 24.12.2026'da güncel kılavuzlarla güncellendi: KDIGO 2012, NICE NG148, UKKA hiperkalemi kılavuzu (Temmuz 2026), SRLF-GFRUP 2025, Meersch-Dini ve ark. 2026, Çin Yoğun Bakım Derneği 2026, STARRT-AKI, AKIKI 2, BICARICU-2, EXTRIP. KDIGO 2026 ABH/ABD kılavuzu henüz taslak olduğu için yalnız bilgi notu olarak geçer. Her uyarının yanında kaynağı gösterilir; değişiklikler `DEGISIKLIKLER.md` dosyasında.
 - Eksik bilgi olumsuz sonuç sayılmaz: “kaydedilmemiş / kaydı yok” yazan bulgu “yok” değil, “kayıtta yok” olarak gösterilir ve hekim onaylamadan “acil kriter yok” sonucu verilmez.
 - Doğrulanmamış, eski (güncel olmayan) ya da başka hastaya ait olduğu belirtilen değerler karar için kullanılmaz; kritik düzeydeyse ayrıca uyarı verilir.
-- Makine öğrenmesi modeli içermez. Sentetik veriyle eğitilen model, görmediği senaryo türlerinde başarısız olduğu için eklenmedi (`degerlendirme/REPORT.md`).
+- Makine öğrenmesi modeli içermez. Sentetik veriyle eğitilen model, görmediği senaryo türlerinde başarısız olduğu için eklenmedi (`degerlendirme/REPORT.md`). Gerçek yoğun bakım verisiyle (eICU-CRD, MIMIC-IV) kural sınaması ve deneysel model eğitimi için betikler: `tools/veri/`.
 
 ## Sınama
 
-- `npm test`: 58 birim testi (Node.js 22).
+- `npm test`: 76 birim testi (Node.js 22).
 - 5000 olguluk sentetik veri setiyle değerlendirme: `degerlendirme/` (rapor, şekil, tablolar). Veri seti depoda yoktur. Koşturucu: `tools/run_dataset.mjs`.
+- Tarayıcı denemesi (telefon boyutu, metin yapıştırma ve telefonda okuma): `tools/e2e_v12.py`.
+- Gerçek veri: `tools/veri/README.md`.
 
 ## Geliştirme
 

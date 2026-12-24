@@ -1,6 +1,6 @@
 // Çevrimdışı kullanım: uygulama dosyaları önce ağdan (güncel sürüm), ağ yoksa önbellekten;
 // büyük okuma dosyaları (tess/, ocr-worker.js) önbellekten. Sürüm değişince CACHE adını değiştirin.
-const CACHE = 'diyaliz-karar-1.1.0';
+const CACHE = 'diyaliz-karar-1.2.0';
 const CORE = ['./', 'index.html', 'app.js', 'engine.js', 'parse.js', 'pipeline.js', 'ocr.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
